@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+option csharp_namespace = "Shared.Grpc";
+
+package payment;
+
+service PaymentProcessor {
+  rpc AuthorizePayment (AuthorizePaymentRequest) returns (AuthorizePaymentReply);
+}
+
+message AuthorizePaymentRequest {
+  string order_id = 1;
+  string product_name = 2;
+  int64 amount_cents = 3;
+  string currency = 4;
+}
+
+message AuthorizePaymentReply {
+  bool approved = 1;
+  string payment_id = 2;
+  string message = 3;
+}
